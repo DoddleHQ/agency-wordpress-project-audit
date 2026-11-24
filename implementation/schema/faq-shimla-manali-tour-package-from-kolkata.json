@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the exact duration of this Shimla Manali tour from Kolkata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Via Delhi (including 1 night in Delhi), it is 6 Nights / 7 Days (1N Delhi + 2N Shimla + 3N Manali). If you fly directly from Kolkata (CCU) to Chandigarh (IXC), you can complete the exact same Himachal circuit in 5 Nights / 6 Days . By 12311 Netaji Express train from Howrah, plan 8 Nights / 9 Days ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Kolkata flight or train tickets included in the package cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flight or train tickets from Kolkata can be included in your final package quote on request. Because airline and IRCTC fares fluctuate daily—especially during Durga Puja and peak winter— ticket prices are tentative and depend on exact booking dates and seat availability ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should we fly to Chandigarh (IXC) or Delhi (DEL) from Kolkata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chandigarh (IXC) saves 4–5 hours of highway driving each way (~2h 35m flight + 3.5–4 hr cab to Shimla). Delhi (DEL) has more daily non-stop flights and often lower fares, making it ideal if you don't mind a 7–8 hr drive to Shimla."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we add the Kalka–Shimla Toy Train if we come by Netaji Express?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. 12311 Netaji Express reaches Kalka early morning, connecting well with morning Kalka–Shimla toy trains (subject to advance IRCTC seat availability). Our Shimla driver receives you directly at Shimla station."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is the best time to visit Shimla and Manali from Kolkata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "October (Durga Puja) is the #1 favorite for clear skies and pleasant weather, December–February is best for snowfall, and March–June offers cool relief from Kolkata's summer heat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Rohtang Pass or Atal Tunnel & Sissu included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solang Valley is included in the base itinerary. Atal Tunnel + Sissu is an optional year-round add-on (weather permitting), while Rohtang Pass (May–Nov, closed every Tuesday) is an optional add-on subject to online Kullu permit availability."
+      }
+    }
+  ]
+}

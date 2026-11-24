@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a 3-day Manali trip from Delhi cost for 2 persons?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For 2 persons, the complete 2N/3D package starts at ₹11,020 per person (Budget), ₹11,440 (Deluxe), and ₹12,500 (Premium), including round-trip Delhi AC Volvo, 2N stay, MAP meals, and private local cab. For groups of 4 to 12 travelers, prices drop to ₹6,750–₹7,710 per person ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does a 2 Nights / 3 Days Manali trip from Delhi actually fit in a weekend?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You board the overnight Volvo from Delhi on Friday evening (~6:00 PM), spend Saturday, Sunday, and Monday exploring Manali (2 hotel nights), board the Monday evening Volvo back, and reach Delhi Tuesday morning—using minimal office leave."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the Delhi to Manali Volvo buses start from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Common boarding points are Majnu Ka Tilla , ISBT Kashmere Gate , and RK Ashram Marg (departures between 5:30 PM and 8:00 PM). Your confirmed bus operator, seat numbers, and boarding pin are shared prior to departure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we upgrade to a private cab from Delhi or flights instead of the Volvo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We can arrange a private Sedan, Innova, or Tempo Traveller directly from Delhi/NCR, or bundle Delhi–Bhuntar (KUU) / Delhi–Chandigarh (IXC) flights. Note that flight/private-cab upgrade fares are tentative and depend on your exact travel dates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Atal Tunnel, Sissu, and Rohtang Pass included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solang Valley is included in the base itinerary. Atal Tunnel + Sissu can be added year-round (weather permitting) for a nominal local cab supplement. Rohtang Pass (open May–Nov, closed every Tuesday) requires an online Kullu administration permit with a daily vehicle quota and is arranged as an optional add-on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this package good for couples, families, or solo travelers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes—because your Manali sightseeing is by private cab rather than a shared group coach, we adjust daily timings for families with children, couples (optional candlelight dinner, cake & room decor), or friend groups."
+      }
+    }
+  ]
+}

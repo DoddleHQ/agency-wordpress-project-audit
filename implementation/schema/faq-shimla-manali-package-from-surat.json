@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the exact duration of this Shimla Manali package from Surat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Surat to Surat by train is 7 Nights / 8 Days (including 2 overnight train journeys). On the ground, the Chandigarh-to-Chandigarh tour is 5 Nights / 6 Days (2N Shimla + 3N Manali). If you fly from Surat to Chandigarh/Delhi, you only need 5N/6D."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are train or flight tickets from Surat included in the price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We can include train or flight tickets in your package quote on request. Because railway and airline fares fluctuate daily, ticket prices are tentative and depend on your exact booking dates and seat availability . You can also book your own tickets and take our 5N/6D ex-Chandigarh land package."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which trains run directly from Surat to Chandigarh?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "12925 Paschim Express runs daily from Surat (ST) to Chandigarh (CDG) in ~23.5 hours, and 22451 Bandra–Chandigarh SF Express runs twice a week (Mon/Thu). Fast trains like 12471 Swaraj Express also connect Surat to Ambala Cantt (UMB), about 1 hour from Chandigarh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we get pure vegetarian or Jain food during the tour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All partnered hotels in Shimla and Manali offer pure vegetarian breakfast and dinner under MAP, and Jain food (without onion/garlic) is arranged when informed at booking."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do we need a permit for Rohtang Pass, and what about Atal Tunnel / Sissu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rohtang Pass (typically open May–Nov, closed every Tuesday) requires an online Kullu administration permit under a daily vehicle quota and is offered as an optional add-on. The Atal Tunnel to Sissu excursion does not require a Rohtang permit and is a popular year-round snow/scenic add-on (weather permitting)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we customize this trip for a honeymoon, family with kids, or seniors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes—this is a private-cab tour, not a rigid group bus. We adjust daily start times for elders/kids, arrange honeymoon inclusions (candlelight dinner, cake, decor) on request, or add nights in Kasol, Amritsar, or Dalhousie."
+      }
+    }
+  ]
+}
