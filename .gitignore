@@ -1,0 +1,24 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local build / dependency output
+node_modules/
+vendor/
+dist/
+build/
+.cache/
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary exports / archives
+*.zip
+*.tar
+*.gz
