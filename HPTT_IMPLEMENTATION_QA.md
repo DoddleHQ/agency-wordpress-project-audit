@@ -7,7 +7,7 @@ Five newer standalone drafts were reviewed against the current live site and Wor
 |---|---|---|---|
 | Manali 3 days | PASS | Live SEO already updated 2026-11-24 | Woo ₹7,500 vs table ₹6,750; anomalous Deluxe tier |
 | Shimla–Manali from Surat | PASS | Live SEO/body already updated 2026-11-24 | Woo ₹52,000 vs table ₹15,070; transit claims unverified |
-| Shimla–Manali from Kolkata | PASS | Live SEO still old `»` suffix | Woo ₹30,990 vs table ₹25,620; 0 reviews; transit claims unverified |
+| Shimla–Manali from Kolkata | PASS | Live SEO still old `»` suffix | Woo ₹30,990 vs table ₹25,620; 0 reviews; transit claims unverified; now uses mode-based 5N/6D–7N/8D duration policy |
 | Shimla from Delhi | PASS | Live SEO still old `»` suffix | Add pax-wise table; verify Kalka Shatabdi/toy-train connection |
 | Shimla–Manali category | PASS | Live SEO now says 2026-27; 39 products confirmed | Apply archive settings; keep ItemList only to avoid duplicate CollectionPage |
 

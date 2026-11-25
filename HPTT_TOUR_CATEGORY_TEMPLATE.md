@@ -150,7 +150,7 @@ Keep the **Above-the-Fold Zone ultra-clean** so users see tour cards immediately
 |---|---|---|
 | **A. Destination / Circuit** | `/tours/shimla-manali-packages/`, `/tours/manali-packages/`, `/tours/spiti-valley-packages/` | Full 10-block structure. Strongest focus on **Block 4 (Comparison Table)**, **Block 5 (Places Covered)**, and **Block 8 (Departures by City)**. |
 | **B. Theme / Audience** | `/tours/shimla-manali-honeymoon-packages/`, `/tours/himachal-religious-tour-packages/`, `/treks/` | Replace generic "By Traveler Type" in Block 6 with **Theme-Specific Inclusions** (e.g., honeymoon room decor/candlelight dinner/private stays, or temple darshan timings/senior ropeway access for pilgrimage). |
-| **C. Origin-City Category** | `/tours/shimla-manali-ex-ahmedabad/`, `/tours/manali-ex-chennai/` | Add a compact **Origin Transit Mini-Table** (verified trains + flights from that city + tentative ticket disclaimer) right above Block 4, and skip Block 8 (don't list 10 other cities on a Chennai page). |
+| **C. Origin-City Category** | `/tours/shimla-manali-ex-ahmedabad/`, `/tours/manali-ex-chennai/` | Add a compact **Origin Transit Mini-Table** with mode-specific totals built on the 5N/6D base (direct flight 5N/6D, via hub 6N/7D, overnight train/long road 7N/8D). Skip Block 8. |
 
 ---
 

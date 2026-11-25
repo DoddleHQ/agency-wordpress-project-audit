@@ -22,9 +22,9 @@ From analyzing top-ranking pages for `shimla manali tour package from surat`:
 
 | Element | Standard Formula / Rule |
 |---|---|
-| **Title Tag (≤60 chars)** | `{{Destination}} {{Duration}} Package from {{City}} – ₹{{FromPrice}} \| HPTT` *(No `» HPTT By Planman's Group` suffix)* |
-| **Meta Description (≤155 chars)** | `{{Duration_Origin}} {{City}} to {{Destination}} tour ({{Duration_Hub}} ex-{{Hub}}). Train/flight option, hotels, MAP meals & cab. From ₹{{FromPrice}} PP. ☎ 7807959741` |
-| **H1 (1 per page)** | `{{Destination}} Tour Package from {{City}} ({{Duration_Origin}})` *(No brand name in H1)* |
+| **Title Tag (≤60 chars)** | `{{Destination}} {{PrimaryModeDuration}} Package from {{City}} – ₹{{FromPrice}} \| HPTT` *(No `» HPTT By Planman's Group` suffix)* |
+| **Meta Description (≤155 chars)** | `{{Destination}} from {{City}}: {{DirectDuration}} direct flight, {{HubDuration}} via {{Hub}} or {{RailDuration}} by train. Hotels, MAP meals & cab. ☎ 7807959741` |
+| **H1 (1 per page)** | `{{Destination}} Tour Package from {{City}} ({{DurationRange}})` *(e.g., 5N/6D–7N/8D; no brand name)* |
 | **WooCommerce Hero Price** | Must match the lowest real per-person starting price in the pricing table (never show a 2-pax total as a per-adult price). |
 | **Schema** | `Product` / `TouristTrip` (with `Offer`, `priceCurrency: INR`, `priceValidUntil`) + `AggregateRating` (only if ≥5 verified reviews) + `FAQPage` JSON-LD + `BreadcrumbList`. |
 | **Heading hierarchy** | One H1 first; quick facts are `<dl>`/cards; H2 sections; H3 days/places/FAQ questions; related product titles H3 under an H2. |
@@ -32,7 +32,7 @@ From analyzing top-ranking pages for `shimla manali tour package from surat`:
 ### 2.1 Canonical Heading Map
 
 ```text
-H1  {{Destination}} Tour Package from {{City}} ({{Duration_Origin}})
+H1  {{Destination}} Tour Package from {{City}} ({{DurationRange}})
     [Badges + price/CTA + quick facts as <dl> + sticky jump nav]
 
 H2  Tour Overview
@@ -62,17 +62,31 @@ Footer labels: H2 or styled non-heading labels — never H6/H4 without a parent.
 
 **Order rule:** price appears before places/transit; itinerary is the deepest section; policies and FAQs follow; reviews and related tours close the page.
 
+### 2.2 Duration Policy — City Pages Built on the 5N/6D Base
+
+Every ex-city Shimla–Manali page starts from the same **5N/6D land package** (2N Shimla + 3N Manali). Add only the **total round-trip travel overhead** required by the mode:
+
+| Mode | Base Land Package | Added Travel | City-to-City Total |
+|---|---:|---:|---:|
+| Direct flight to Chandigarh (IXC) | 5N/6D | +0N / +0D | **5N/6D** |
+| Flight via Delhi (DEL) | 5N/6D | +1N / +1D | **6N/7D** |
+| Overnight train / long-road circuit | 5N/6D | +2N / +2D | **7N/8D** |
+| Exceptional long-distance route | 5N/6D | Only if genuinely required | State exact overhead |
+
+**Rules:** the added 2N/2D is the **whole outbound + return trip**, not per direction. Show the base and total together in badges/quick facts. Do not default every city to 7N/8D when a direct flight genuinely fits 5N/6D.
+
 ---
 
 ## 3. Master Page Architecture (v2.1)
 
 Use these exact sections in order on every ex-city package page:
 
-1. **Hero Strip & Dual-Duration Badges**
-   - Badges: `{{Duration_Origin}} ({{City}} to {{City}})` · `{{Duration_Hub}} ({{Hub}} to {{Hub}})` · `Train / Flight / Volvo Option` · `Private Cab`
-   - 1-line value prop naming the night split (e.g., *2N Shimla + 3N Manali + 2N Train Transit*) + starting price with clear pax/season qualifier.
+1. **Hero Strip & Mode-Specific Duration Badges**
+   - Badges: `5N/6D Base Land Package` · `{{DirectDuration}} Direct Flight` · `{{HubDuration}} via {{Hub}}` · `{{RailDuration}} by Train` · `Private Cab`
+   - 1-line value prop naming the base night split (2N Shimla + 3N Manali) plus the mode-specific travel overhead.
 2. **Quick Facts Box (Zero Contradictions)**
-   - Duration (both Origin-to-Origin & Hub-to-Hub), Pickup/Drop Hub, Group Size (must match max pax in pricing table), Min Age, Meal Plan (MAP), Transport (Sedan / SUV / Tempo Traveller), Ticket Policy (*Train/Flight/Volvo tickets can be included; fares are tentative and depend on booking dates*).
+   - Base duration (5N/6D), mode-specific city-to-city durations, total travel overhead, pickup/drop hub, group size, min age, meal plan, transport and ticket policy.
+   - State explicitly that extra travel nights are **total outbound + return**, not per direction.
 3. **Origin-Specific Overview (150–220 words)**
    - Written specifically for travelers from `{{City}}` — never copy-pasted from another city. Mention `{{City}}` naturally in the first 100 words, cover who the trip suits (families, couples, groups, seniors), and highlight HPTT's Shimla-based ground desk.
 4. **H2 Price & Hotel Categories**
@@ -132,9 +146,13 @@ ORIGIN_STATE: ""          # e.g., Gujarat
 STATION_NAME_CODE: ""     # e.g., Surat (ST)
 AIRPORT_NAME_CODE: ""     # e.g., Surat International Airport (STV)
 PRIMARY_HUB: ""           # e.g., Chandigarh (CDG / IXC) or Delhi (NDLS / DEL)
-DURATION_ORIGIN: ""       # e.g., 7 Nights / 8 Days (Origin to Origin by Train)
-DURATION_HUB: ""          # e.g., 5 Nights / 6 Days (Chandigarh to Chandigarh / by Flight)
-NIGHT_SPLIT: ""           # e.g., 2N Shimla + 3N Manali (+ 2N Train Transit)
+BASE_DURATION: "5N/6D"    # 2N Shimla + 3N Manali
+DIRECT_DURATION: ""      # e.g., 5N/6D via direct IXC flight
+HUB_DURATION: ""         # e.g., 6N/7D via Delhi
+RAIL_DURATION: ""        # e.g., 7N/8D by overnight train
+TRAVEL_OVERHEAD: ""      # Total outbound + return, e.g., +2N/+2D
+DURATION_RANGE: ""       # e.g., 5N/6D–7N/8D
+NIGHT_SPLIT: ""           # Base 2N Shimla + 3N Manali; add transit nights separately
 PLACES_COVERED_CARDS:     # List of {name, day_badge, how_covered_2_3_lines, verified_hptt_url, descriptive_anchor}
   - name: ""
     day_badge: ""
@@ -156,6 +174,7 @@ SIBLING_URLS: []          # Other HPTT URLs for the same city (for cross-linking
 - [ ] Hero price matches the pricing table's real starting rate (no couple total shown as per-adult).
 - [ ] `Max People` in facts bar matches the highest pax tier in the pricing table.
 - [ ] Every place in **Places Covered** has a 2–3 line coverage note + a verified live HPTT URL with **descriptive anchor text** (no bare `"Read more"` links).
+- [ ] Duration math is explicit: 5N/6D base + total round-trip travel overhead = each advertised city-to-city duration; no accidental per-direction doubling.
 - [ ] Every itinerary day is unique (no duplicated sightseeing days) and matches the stated nights/days.
 - [ ] Ticket inclusion policy clearly states fares are tentative and depend on booking dates.
 - [ ] Booking/child/cancellation & packing block is present and matches HPTT's current terms.
