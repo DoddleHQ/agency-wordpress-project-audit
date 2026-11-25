@@ -15,6 +15,7 @@ Local working repository for `hptourtravel.com` — focused on money pages (`/to
 
 - `publish/` — cleaned standalone HTML prototypes. FAQ schema is synchronized with visible FAQ copy. These still need factual/price approval before WordPress publication.
 - `implementation/` — SEO deltas, Rank Math candidate CSV, schema fragments, redirect map.
+- `wordpress/` — selector-level Tripgo template patch map (actual child-theme files not present).
 - `scripts/` — repeatable offline QA and publish-preparation tools.
 - `hptourtravel.com-Performance-on-Search-2026-11-18/` — raw GSC exports (queries, pages, devices, countries, chart).
 - `*.html` (root) — source drafts; some contain internal publishing notes and must not be copied wholesale into WordPress.

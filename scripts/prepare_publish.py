@@ -29,7 +29,11 @@ def faq_page(source: str) -> dict | None:
     for block in re.findall(
         r'<div\s+class=["\']faq-item["\'][^>]*>(.*?)</div>', source, re.I | re.S
     ):
-        match = re.search(r"<strong[^>]*>(.*?)</strong>(.*)", block, re.I | re.S)
+        match = re.search(
+            r"<(?:strong|h3)\b[^>]*>(.*?)</(?:strong|h3)>(.*)",
+            block,
+            re.I | re.S,
+        )
         if not match:
             continue
         name = re.sub(r"^\s*\d+[.)]\s*", "", plain(match.group(1)))

@@ -166,4 +166,13 @@ H2  Conclusion (optional)
 **P1:** reorder product sections into the conversion-first outline; add jump links.
 **P2:** itinerary article/archive redesign, accordions, mobile pricing controls, richer card components.
 
+## 8. Implementation status (2026-11-25)
+
+- **Updated reusable templates:** `HPTT_EX_CITY_PACKAGE_TEMPLATE.md`, `HPTT_TOUR_CATEGORY_TEMPLATE.md`
+- **Updated page:** `shimla-tour-package-from-delhi.html` + `publish/shimla-tour-package-from-delhi.html`
+- **Tripgo patch map:** `wordpress/tripgo-heading-fix.md`
+- **QA gate:** heading-order checks added to `scripts/qa_html.py`
+- **Shimla result:** one H1; no skipped levels; quick facts as `<dl>`; price before places; days/places/FAQs/related tours as H3; sticky jump nav; schema synchronized
+- **Live WordPress template:** not changed — Tripgo child-theme files are not present in this repo
+
 No live changes have been made.

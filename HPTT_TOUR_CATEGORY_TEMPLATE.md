@@ -30,6 +30,37 @@ Inspecting `/tours/shimla-manali-packages/` (1,514 imp, 2 clicks, pos 33.4) and 
 | **Taxonomy Consolidation** | Keep `/tours/*` as the single canonical taxonomy; 301-redirect `/trips/*` → matching `/tours/*` category. |
 | **Minimum Inventory Rule** | Every indexable category should have **≥ 4 genuinely distinct tours** assigned (audit WooCommerce category tags before publishing). |
 | **Schema Stack** | `CollectionPage` + **`ItemList`** (listing the visible `/tour/` URLs with `position`, `name`, `url`) + **`BreadcrumbList`** + **`FAQPage`** JSON-LD. |
+| **Heading hierarchy** | One H1 first; no skipped levels; H2 sections; H3 cards/questions; no H6 labels; footer labels H2 or non-headings. |
+
+### 2.1 Canonical Heading Map (All Category Archetypes)
+
+```text
+H1  {{Category Name}}
+    [Breadcrumb + compact intro + filter chips]
+
+H2  Choose Your {{Category Name}}
+H3  Product Card Title 1
+H3  Product Card Title 2
+
+H2  Top {{Category Name}} at a Glance
+H2  Places Covered Across These Packages
+H3  Destination Card 1
+H3  Destination Card 2
+H2  How to Choose the Right Package
+H3  By Duration & Transit
+H3  By Travel Style
+H2  Best Time to Visit
+H2  {{Category Name}} by Departure City
+H2  Why Book Directly with HPTT
+    [Booking / ticket policy as a card, not headings]
+H2  Frequently Asked Questions
+H3  Question 1
+H3  Question 2
+
+Footer labels: H2 or styled non-heading labels — never H4 without an H3 parent.
+```
+
+**Rules:** product-card titles are H3 under the H2 grid heading; place-card titles are H3; FAQ questions are H3; filter chips, badges and policy labels are not headings.
 
 ---
 
@@ -51,7 +82,8 @@ Keep the **Above-the-Fold Zone ultra-clean** so users see tour cards immediately
   - **By Departure City:** Ex-Delhi · Ex-Chandigarh · Ex-Mumbai · Ex-Ahmedabad · Ex-Surat
   - *(Link directly to the corresponding HPTT `/tours/` sub-categories or anchor to filtered sections — never dead buttons.)*
 
-#### Block 3: WooCommerce Tour Product Grid (16–24 Cards on Page 1)
+#### Block 3: H2 “Choose Your {{Category Name}}” + WooCommerce Tour Product Grid (16–24 Cards on Page 1)
+- Add an H2 immediately before the grid; each card title is an **H3**.
 - Default sort: **Curated / Popularity** (put your highest-converting, highest-review packages first — not an obscure Raipur tour just because it's cheapest).
 - Every card must display clean, verified data:
   - Clean image + alt text (zero raw filenames like `Himachal_Gallery image _3`)
@@ -64,7 +96,7 @@ Keep the **Above-the-Fold Zone ultra-clean** so users see tour cards immediately
 
 ### ZONE B — Below the Product Grid (SEO, Comparison & Authority Hub)
 
-#### Block 4: At-a-Glance Package Comparison Table (SERP Table Snippet Target)
+#### Block 4: H2 “Top {{Category Name}} at a Glance” — Package Comparison Table
 - 5–8 top-selling **real live HPTT packages** from this category (every row links directly to the `/tour/` URL and matches its real WooCommerce starting price):
 
 | Tour Package | Duration | Departure Hub | Ideal For | Starting Price (PP) |
@@ -75,30 +107,32 @@ Keep the **Above-the-Fold Zone ultra-clean** so users see tour cards immediately
 
 *(Note: Never invent fictional package names or fake ₹7,999 prices that don't exist in your WooCommerce catalog.)*
 
-#### Block 5: Places Covered Across These Packages (Card Grid + Read-More Links)
+#### Block 5: H2 “Places Covered Across These Packages” — Card Grid
 - Mirrors **Block 4 of our Tour Package v2.0 template**:
+  - Section heading is H2; each destination card title is H3.
   - 4–6 cards covering the signature destinations of this category (e.g., Shimla, Kufri, Kullu, Manali, Solang Valley, Atal Tunnel / Sissu & Rohtang Pass).
   - Each card: **Place Name** + **Typical Stay/Coverage Badge** + **2–3 lines** on why it's included and how HPTT covers it + **descriptive link** (`Read more about Shimla →`, `Explore Kufri travel guide →`) to your verified `/destination/` or `/traveliq/` page.
 
-#### Block 6: How to Choose the Right Package (Duration & Travel-Style Guide)
+#### Block 6: H2 “How to Choose the Right Package” — Duration & Travel-Style Guide
 - Replaces bloated essays with a crisp decision matrix:
+  - Use H3 for “By Duration & Transit” and “By Travel Style.”
   - **By Duration:** 3N/4D (quick break) vs. 5N/6D (ideal Shimla + Manali balance) vs. 7N/8D (ex-Mumbai/Surat/Chennai with train transit or Kasol/Amritsar add-on).
   - **By Traveler Type:** 2–3 tight bullets each for **Families & Seniors**, **Couples & Honeymooners**, and **Friends / Groups** — linking to your dedicated theme sub-categories.
   - **By Transport:** Overnight AC Volvo (budget/weekenders from Delhi) vs. Private Cab ex-Chandigarh/Delhi (families/seniors) vs. Train/Flight + Cab (long-distance cities, with tentative ticket disclaimer).
 
-#### Block 7: Best Time to Visit & Seasonality Table
+#### Block 7: H2 “Best Time to Visit & Seasonality”
 - Compact 4-row table (Summer Mar–Jun, Monsoon Jul–Aug, Autumn/Festive Sep–Nov, Winter Snow Dec–Feb) with temperatures, what's open (e.g., Rohtang Pass May–Nov vs. Atal Tunnel year-round), and booking lead-time advice.
 
-#### Block 8: Departures by City — Internal Link Hub
+#### Block 8: H2 “{{Category Name}} by Departure City” — Internal Link Hub
 - Clean link strip pointing to HPTT's origin-city pages/categories (e.g., *From Delhi · From Chandigarh · From Mumbai · From Ahmedabad · From Surat · From Pune · From Chennai · From Kolkata*).
 - Replaces random off-topic city essays (like the Raipur block) and distributes PageRank cleanly across your ex-city pages.
 
-#### Block 9: HPTT Local Operator Trust & Booking Policy Strip
+#### Block 9: H2 “Why Book Directly with HPTT” — Trust & Booking Policy Strip
 - Compact 2-column block:
   - **Why Book Directly with HPTT (Shimla HQ):** Khalini Shimla office, 4.8★ (106+ Google reviews), vetted mountain drivers, pure veg / Jain meal support on request, 24×7 Himachal Desk.
   - **Booking & Flexibility Snapshot:** Simple advance to confirm, balance prior to arrival, tentative ticket note for train/flight add-ons, written voucher with confirmed hotels and transparent cancellation terms.
 
-#### Block 10: Category-Level FAQs (5–6 Q&As + `FAQPage` JSON-LD) + Bottom CTA
+#### Block 10: H2 “Frequently Asked Questions” — H3 Questions + `FAQPage` JSON-LD + Bottom CTA
 - Answer the exact top-of-funnel questions shoppers ask before picking a specific package:
   1. What is the starting cost of `{{Category Name}}` in 2026?
   2. How many days are ideal for `{{Destination/Theme}}`?
@@ -142,6 +176,7 @@ REDIRECT_FROM: []         # Any /trips/* or duplicate category URLs to 301 here
 
 ## 6. Pre-Publish Category QA Gate
 
+- [ ] **Heading hierarchy:** one H1 first; H2 sections; H3 product/place cards and FAQ questions; no skipped levels, H6 labels or footer H4s.
 - [ ] **Above-the-fold check:** Top intro is ≤ 90 words; tour product cards are immediately visible without scrolling past a wall of text.
 - [ ] **Inventory & card audit:** ≥ 4 non-duplicate products assigned; zero wrong tags (`leh-ladakh`), zero raw image filenames, zero broken day counts, zero junk car-rental SKUs.
 - [ ] **Price truth check:** Every price in the Title Tag, Meta Description, and Block 4 Comparison Table matches an actual live WooCommerce card on the page.
