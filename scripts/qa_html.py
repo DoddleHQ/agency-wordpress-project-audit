@@ -78,6 +78,11 @@ def audit(path: Path) -> tuple[list[str], list[str]]:
         unescape(re.sub(r"<[^>]+>", "", item))
         for item in re.findall(r"<h1\b[^>]*>(.*?)</h1>", source, re.I | re.S)
     ]
+    headings: list[tuple[int, str]] = []
+    for level, body in re.findall(r"<h([1-6])\b[^>]*>(.*?)</h\1>", source, re.I | re.S):
+        text = unescape(re.sub(r"<[^>]+>", " ", body))
+        if text:
+            headings.append((int(level), text))
     canonical = extract(r'<link\s+rel="canonical"\s+href="(.*?)"', source)
 
     if not title:
@@ -90,6 +95,27 @@ def audit(path: Path) -> tuple[list[str], list[str]]:
         errors.append(f"meta description is {len(description)} chars (max 155)")
     if len(h1s) != 1:
         errors.append(f"expected one H1, found {len(h1s)}")
+    if headings and headings[0][0] != 1:
+        errors.append(f"first heading is H{headings[0][0]}, expected H1")
+    previous_level = 0
+    for level, text in headings:
+        if previous_level and level > previous_level + 1:
+            errors.append(f"heading level jumps from H{previous_level} to H{level}: {text[:70]}")
+        if level == 6:
+            warnings.append(f"H6 used for '{text[:60]}'; use a card/definition list instead")
+        previous_level = level
+    lowered = [text.lower() for _, text in headings]
+    duplicates = sorted({text for text in lowered if lowered.count(text) > 1})
+    if duplicates:
+        warnings.append("duplicate heading text: " + "; ".join(duplicates[:3]))
+    for index, (level, text) in enumerate(headings[:-1]):
+        if re.search(r"other tours you may like", text, re.I):
+            next_level, _ = headings[index + 1]
+            if next_level == 2:
+                errors.append("related-tour product titles are H2 under an H3 'Other Tours' heading")
+    overviews = [text for _, text in headings if text.lower().startswith("tour overview")]
+    if len(overviews) > 1:
+        warnings.append("multiple 'Tour Overview' headings found")
     if not canonical:
         warnings.append("no explicit canonical link; WordPress/Rank Math must supply it")
 
