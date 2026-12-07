@@ -1,12 +1,12 @@
 # Installed DoddleOS skills and commands
 
 **Updated:** 2026-12-07 · Sources:
-- [DoddleHQ/DoddleOS](https://github.com/DoddleHQ/DoddleOS) — SEO/GEO v0.3.0, Local v1.0.0, Travel, partial Marketing v1.5.1
+- [DoddleHQ/DoddleOS](https://github.com/DoddleHQ/DoddleOS) — SEO/GEO v0.3.0, Local v1.0.0, partial Marketing v1.5.1; **Travel is an optional vertical pack**
 - [DoddleHQ/doddle-social-media-skills](https://github.com/DoddleHQ/doddle-social-media-skills) — Social v0.1.0
 
 OpenCode reads `.claude/skills/` directly. Slash commands live in `.opencode/commands/`,
-organised by group: `/seo/…`, `/geo/…`, `/local/…`, `/travel/…`, `/social/…`, `/content/…`,
-`/agency/full-audit`.
+organised by group: core `/seo/…`, `/geo/…`, `/local/…`, `/social/…`, `/content/…`,
+`/agency/full-audit`; optional vertical `/travel/…` (loaded only after site classification).
 
 **75 skills · 41 commands · 18 agents · 3 toolkits** (74 + 1 custom skill)
 
@@ -14,13 +14,19 @@ organised by group: `/seo/…`, `/geo/…`, `/local/…`, `/travel/…`, `/socia
 |---|---|---:|---:|---:|---|
 | `doddle-seo-geo-skills` | 0.3.0 | 32 | 5 | 16 (seo, geo) | `dseo` v0.3.0 |
 | `doddle-local-skills` | 1.0.0 | 5 | 6 | 5 (local) | — |
-| `doddle-travel-skills` | — | 6 | 6 | 6 (travel) | — |
+| `doddle-travel-skills` (optional vertical) | — | 6 | 6 | 6 (travel) | — |
 | `doddle-social-media-skills` | 0.1.0 | 30 | 5 | 3 (social) | `dsocial` v0.1.0 |
 | `doddle-marketing-skills` (partial) | 1.5.1 | 1 (`content-strategy`) | 0 | 10 (content) | — |
 | **custom (this workspace)** | 1.0.0 | 1 (`agency-project-audit`) | 0 | 1 (agency) | `agency_audit.py` v1.0.0 |
 
 The Social pack's `common/` references were installed as `.claude/skills/social-common/` so they
 do not overwrite the SEO/GEO pack's `common/` files. No social skill references `../common/`.
+
+**Core vs vertical:** core skills are SEO/GEO, Local, Social, Content, Marketing and the custom
+agency skill. Travel skills are optional and loaded only via `verticals/travel/manifest.yaml` after
+the audit classifies the site. `verticals/_TEMPLATE/` is the blank manifest for any other industry;
+`verticals/ecommerce/` is a second example. See
+`.claude/skills/agency-project-audit/references/vertical-adaptation.md`.
 
 ## Current inventory
 
@@ -78,7 +84,7 @@ Full details also in `execution/06-SKILLS-INVENTORY.md`.
 | `local-pages` | `.claude/skills/local-pages/SKILL.md` | When the user wants to build location pages, service-area pages, or city pages that rank in local organic search. Also use when the user mentions "locat... |
 | `local-reviews` | `.claude/skills/local-reviews/SKILL.md` | When the user wants more Google reviews, higher star rating, faster review velocity, or response templates for reviews. Also use when the user mentions ... |
 
-## TRAVEL (6)
+## TRAVEL (6 — optional vertical pack, not core)
 
 | Skill | Path | Purpose |
 |---|---|---|

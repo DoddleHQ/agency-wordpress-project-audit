@@ -1,0 +1,23 @@
+# Copy this folder to add a vertical/industry pack.
+# Only additions are allowed — core evidence rules, report skeleton and QA states are immutable.
+name: _TEMPLATE
+display_name: "Industry / vertical name"
+version: 1.0.0
+description: "One-line scope of this vertical pack"
+
+detection:
+  url_patterns: ["/example/*"]
+  schema_types: ["Product", "Service", "Organization"]
+  gbp_categories: ["Example category"]
+  query_terms: ["price", "near me", "book"]
+  conversion_signals: ["enquiry form", "checkout"]
+  confidence_rule: "high when >=3 signal groups agree; medium for 2; otherwise use general"
+
+extra_skills: []
+extra_checks: []
+extra_sections: []
+extra_tasks: []
+extra_page_types: []
+extra_measurement: []
+
+notes: "List any vertical-specific constraints here, e.g. regulated claims or seasonality."

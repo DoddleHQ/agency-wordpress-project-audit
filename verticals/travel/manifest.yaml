@@ -1,0 +1,48 @@
+name: travel
+display_name: "Travel / tour operator / hospitality"
+version: 1.0.0
+description: "Optional additions for sites that sell tours, stays, transport or itineraries"
+
+detection:
+  url_patterns: ["/tour/*", "/tours/*", "/itinerary/*", "/destination/*", "/hotel/*"]
+  schema_types: ["TouristTrip", "Product", "Offer", "LocalBusiness", "ItemList"]
+  gbp_categories: ["Tour operator", "Travel agency", "Hotel", "Bed and breakfast"]
+  query_terms: ["package", "itinerary", "tour", "from delhi", "how to reach", "permit", "book"]
+  conversion_signals: ["booking engine", "ovabrw", "enquiry form", "WhatsApp enquiry"]
+  confidence_rule: "high when URL taxonomy + schema + GBP agree; otherwise general"
+
+extra_skills:
+  - travel-growth
+  - travel-reviews
+  - travel-itinerary
+  - travel-booking
+
+extra_checks:
+  - "Booking/enquiry funnel: product -> hold -> confirmation; identify drop-off"
+  - "Review velocity and response coverage across tour products and GBP"
+  - "Seasonal and permit claims: verify against current authority rules"
+  - "Ex-city/origin variants: differentiate or consolidate; check canonicals"
+  - "Itinerary pages: day-by-day structure, buffers, routing and alternates"
+
+extra_sections:
+  - "Booking & itinerary funnel"
+  - "Seasonal / permit accuracy"
+
+extra_tasks:
+  - "Replace a contact-only booking link with a real reservation flow"
+  - "Post-trip review request and response playbook"
+  - "Seasonal content refresh 6-8 weeks ahead of each month"
+
+extra_page_types:
+  - "tour product"
+  - "itinerary article"
+  - "destination guide"
+  - "ex-city/origin package"
+  - "pilgrimage or event circuit"
+
+extra_measurement:
+  - "enquiry -> booking rate (30 days)"
+  - "review velocity (reviews per 30 days)"
+  - "seasonal query CTR before peak window"
+
+notes: "Do not publish a price, permit rule or train/timing claim without business verification."

@@ -7,11 +7,16 @@ and turning it into an executable work pack.
 
 | Path | Contents |
 |---|---|
-| `.claude/skills/` | 75 DoddleOS skills — SEO/GEO, Local, Travel, Social, partial Marketing, and the custom `agency-project-audit` |
+| `.claude/skills/` | 75 DoddleOS skills — core SEO/GEO, Local, Social, Content, partial Marketing, the custom `agency-project-audit`, plus optional vertical skills |
 | `.claude/agents/` | 18 agents (SEO, GEO, Local, Social, agency roles) |
-| `.opencode/commands/` | 41 slash commands in six groups: `seo`, `geo`, `local`, `travel`, `social`, `content`, `agency` |
+| `.opencode/commands/` | 41 slash commands: core `seo`, `geo`, `local`, `social`, `content`, `agency`; optional vertical `travel` |
+| `verticals/` | Optional industry packs with a blank template, travel and ecommerce examples |
 | `scripts/` | Three stdlib-only toolkits: `dseo`, `dsocial`, `agency_audit.py` |
 | `DODDLE_SKILLS_INSTALLED.md` | Full installed inventory with versions and smoke tests |
+
+**No vertical is assumed.** The audit classifies the website from URL taxonomy, schema, GBP
+category, query language and conversion signals, then loads a vertical manifest. If nothing
+matches, it runs core-only (`general`).
 
 No client data, exports, drafts or audit reports are included in this repository.
 
@@ -19,7 +24,7 @@ No client data, exports, drafts or audit reports are included in this repository
 
 `agency-project-audit` (`agency.project.full-audit`) covers the whole engagement:
 
-1. Frame the property, windows, goal and missing sources.
+1. Frame the property, windows, goal, missing sources, and classify the vertical from evidence.
 2. Validate intake with `agency_audit.py check` (including GSC row-cap detection).
 3. Measure Search, Technical/PageSpeed, Local/GBP, GEO, Off-page, Conversion, Content and Social.
 4. Write a frozen evidence record with tagged evidence classes.
@@ -27,19 +32,20 @@ No client data, exports, drafts or audit reports are included in this repository
 6. Produce a content/social workstream (strategy, editorial calendar, social calendar, GBP plans).
 7. Prioritise by impact ÷ effort and verify with like-for-like re-measurement.
 
-Reference files: `data-intake.md`, `evidence-rules.md`, `workstream-map.md`, `handoff-template.md`,
-`verification.md`. Blueprint: `blueprint.yaml`.
+Reference files: `data-intake.md`, `evidence-rules.md`, `vertical-adaptation.md`,
+`workstream-map.md`, `handoff-template.md`, `verification.md`. Blueprint: `blueprint.yaml`.
 
 ## Install
 
 OpenCode reads `.claude/skills/` directly:
 
 ```bash
-git clone https://github.com/DoddleHQ/doddle-agency-project-audit.git
-cp -R doddle-agency-project-audit/.claude/skills/*  your-project/.claude/skills/
-cp -R doddle-agency-project-audit/.claude/agents/*  your-project/.claude/agents/
-cp -R doddle-agency-project-audit/.opencode/commands/* your-project/.opencode/commands/
-cp -R doddle-agency-project-audit/scripts/* your-project/scripts/
+git clone https://github.com/DoddleHQ/agency-wordpress-project-audit.git
+cp -R agency-wordpress-project-audit/.claude/skills/*  your-project/.claude/skills/
+cp -R agency-wordpress-project-audit/.claude/agents/*  your-project/.claude/agents/
+cp -R agency-wordpress-project-audit/.opencode/commands/* your-project/.opencode/commands/
+cp -R agency-wordpress-project-audit/verticals/* your-project/verticals/
+cp -R agency-wordpress-project-audit/scripts/* your-project/scripts/
 ```
 
 ## Use
@@ -48,7 +54,8 @@ cp -R doddle-agency-project-audit/scripts/* your-project/scripts/
 /agency/full-audit <domain> <current-window> <comparison-window> <goal>
 ```
 
-Drill-downs: `/seo/*`, `/geo/*`, `/local/*`, `/travel/*`, `/social/*`, `/content/*`.
+Core drill-downs: `/seo/*`, `/geo/*`, `/local/*`, `/social/*`, `/content/*`.
+Vertical drill-downs (loaded only after classification): `/travel/*`; add others via a manifest.
 
 ## Toolkits
 

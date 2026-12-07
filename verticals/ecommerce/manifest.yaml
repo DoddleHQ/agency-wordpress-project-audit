@@ -1,0 +1,43 @@
+name: ecommerce
+display_name: "Ecommerce / product catalog"
+version: 1.0.0
+description: "Optional additions for sites with a product catalog and checkout"
+
+detection:
+  url_patterns: ["/product/*", "/products/*", "/shop/*", "/collection/*", "/category/*"]
+  schema_types: ["Product", "Offer", "AggregateRating", "BreadcrumbList", "ItemList"]
+  gbp_categories: ["Store", "Retail"]
+  query_terms: ["buy", "price", "review", "size", "delivery", "near me"]
+  conversion_signals: ["cart", "checkout", "add to cart", "payment"]
+  confidence_rule: "high when schema Product/Offer + cart/checkout + product URLs agree"
+
+extra_skills:
+  - seo-ecommerce
+
+extra_checks:
+  - "Product/Offer schema validity: price, availability, currency, review eligibility"
+  - "Category vs product page intent; faceted navigation and crawl control"
+  - "Pagination, parameter handling and canonicals on filtered views"
+  - "Out-of-stock and variant handling; duplicate/split product pages"
+  - "Checkout funnel and payment-step drop-off"
+
+extra_sections:
+  - "Catalog & commerce"
+
+extra_tasks:
+  - "Fix Product/Offer schema and remove duplicate review markup"
+  - "Canonicalise faceted/parameterised URLs"
+  - "Consolidate duplicate or thin product variants"
+
+extra_page_types:
+  - "product detail page"
+  - "category / collection"
+  - "brand page"
+  - "comparison / buying guide"
+
+extra_measurement:
+  - "add-to-cart rate (30 days)"
+  - "revenue per landing page (30 days)"
+  - "product rich-result eligibility"
+
+notes: "Review/rating markup only when genuine reviews exist; never fabricate aggregate ratings."
