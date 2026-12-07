@@ -63,8 +63,14 @@ Before publishing the report, check:
 
 ## Available example packs
 
-- `verticals/travel/` — tour operator / hospitality example (optional).
-- `verticals/ecommerce/` — product-catalog example using the core `seo-ecommerce` skill (optional).
-- `verticals/_TEMPLATE/` — blank manifest for any other industry.
+All packs are optional; the core audit works without any of them.
 
-Both example packs are optional; the core audit works without either.
+- `verticals/_TEMPLATE/` — blank manifest for any other industry.
+- `verticals/travel/` — tour operator / hospitality.
+- `verticals/ecommerce/` — product catalog / online retail.
+- `verticals/healthcare/` — clinics and practitioners (adds YMYL/claim checks).
+- `verticals/legal/` — law firms and regulated professional services.
+- `verticals/saas/` — subscription software, pricing and trial funnel.
+- `verticals/local-services/` — trades and service-area businesses.
+
+A pack may only declare additions. If none matches, the audit runs core-only (`general`).

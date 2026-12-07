@@ -1,0 +1,50 @@
+name: saas
+display_name: "SaaS / software products"
+version: 1.0.0
+description: "Optional additions for subscription software, tools and developer products"
+
+detection:
+  url_patterns: ["/features/*", "/pricing/", "/docs/*", "/integrations/*", "/blog/*", "/alternatives/*"]
+  schema_types: ["SoftwareApplication", "Organization", "Article", "FAQPage", "Product"]
+  gbp_categories: ["Software company", "Computer service"]
+  query_terms: ["best software for", "pricing", "free trial", "alternative to", "how to", "vs"]
+  conversion_signals: ["free trial", "demo request", "signup", "self-serve checkout"]
+  confidence_rule: "high when SoftwareApplication schema + feature/pricing/docs URLs + trial/signup signal agree"
+
+extra_skills:
+  - seo-programmatic
+  - seo-competitor
+  - seo-content-brief
+  - geo-content
+  - content-strategy
+  - social-strategy
+
+extra_checks:
+  - "Pricing page clarity: tiers, limits, trial terms and currency"
+  - "Feature vs blog cannibalisation; canonical target per intent"
+  - "Docs and help center indexation vs noindex decision"
+  - "Comparison/alternatives pages: factual, fair, no competitor fabrication"
+  - "Trial funnel: landing -> signup -> activation, with event tracking"
+
+extra_sections:
+  - "Product & pricing pages"
+  - "Trial and activation funnel"
+
+extra_tasks:
+  - "Map each high-volume feature query to one owning URL"
+  - "Add a factual, sourced comparison page for the top alternative query"
+  - "Instrument trial signup and activation events in analytics"
+
+extra_page_types:
+  - "feature page"
+  - "pricing page"
+  - "docs / help article"
+  - "integration page"
+  - "comparison / alternatives page"
+
+extra_measurement:
+  - "trial signups (30 days)"
+  - "activation rate (30 days)"
+  - "demo requests by landing page (30 days)"
+
+notes: "Do not infer competitor pricing or feature gaps without evidence; label comparisons as third-party estimates when needed."

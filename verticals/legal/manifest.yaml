@@ -1,0 +1,49 @@
+name: legal
+display_name: "Legal / professional services"
+version: 1.0.0
+description: "Optional additions for law firms and regulated professional-services sites"
+
+detection:
+  url_patterns: ["/practice-areas/*", "/services/*", "/attorneys/*", "/case-results/*", "/locations/*"]
+  schema_types: ["LegalService", "Attorney", "Organization", "Article", "FAQPage"]
+  gbp_categories: ["Lawyer", "Attorney", "Legal services", "Notary public"]
+  query_terms: ["lawyer near me", "legal advice", "consultation", "case", "claim", "settlement"]
+  conversion_signals: ["consultation form", "phone call", "client portal", "email"]
+  confidence_rule: "high when LegalService/Attorney schema + legal GBP category + practice-area URLs agree"
+
+extra_skills:
+  - seo-local
+  - local-gbp
+  - local-reviews
+  - geo-brand-entity
+  - social-compliance
+
+extra_checks:
+  - "YMYL trust: bar admissions, credentials, named author and review date"
+  - "Claim safety: no outcome guarantees or 'best lawyer' assertions without evidence"
+  - "Jurisdiction clarity: which law/region each practice-area page applies to"
+  - "Consultation funnel: practice-area page -> consultation -> follow-up"
+  - "Testimonial and case-result consent and disclaimers"
+
+extra_sections:
+  - "Credentials, jurisdiction & claims"
+  - "Consultation funnel"
+
+extra_tasks:
+  - "Verify attorney bios, bar numbers and practice-area jurisdictions"
+  - "Add disclaimers and remove unsupportable outcome claims"
+  - "Add consultation tracking and a compliant review-response template"
+
+extra_page_types:
+  - "practice-area page"
+  - "attorney bio"
+  - "case study (consented)"
+  - "location page"
+  - "legal FAQ"
+
+extra_measurement:
+  - "consultation requests (30 days)"
+  - "local pack rank for practice-area + city queries (weekly manual log)"
+  - "review velocity and response rate (30 days)"
+
+notes: "Regulated advertising: manifests add checks only; they never relax the core no-fabrication rule."

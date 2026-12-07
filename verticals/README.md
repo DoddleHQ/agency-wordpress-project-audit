@@ -17,6 +17,10 @@ verticals/
   _TEMPLATE/manifest.yaml      copy this to add a vertical
   travel/manifest.yaml         example: tour operator / hospitality
   ecommerce/manifest.yaml      example: product catalog / online retail
+  healthcare/manifest.yaml     example: clinics and practitioners (YMYL checks)
+  legal/manifest.yaml          example: law firms and regulated services
+  saas/manifest.yaml           example: subscription software and trials
+  local-services/manifest.yaml example: trades and service-area businesses
 ```
 
 ## How it is used

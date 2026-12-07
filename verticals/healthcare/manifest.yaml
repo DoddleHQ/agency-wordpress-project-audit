@@ -1,0 +1,49 @@
+name: healthcare
+display_name: "Healthcare / clinical services"
+version: 1.0.0
+description: "Optional additions for clinics, practitioners and patient-facing health sites"
+
+detection:
+  url_patterns: ["/services/*", "/treatments/*", "/conditions/*", "/doctors/*", "/locations/*"]
+  schema_types: ["MedicalOrganization", "Physician", "MedicalClinic", "Hospital", "Dentist", "MedicalService"]
+  gbp_categories: ["Doctor", "Dentist", "Medical clinic", "Hospital", "Physical therapist"]
+  query_terms: ["symptoms", "treatment", "doctor near me", "appointment", "specialist", "cost of"]
+  conversion_signals: ["appointment booking", "patient portal", "phone call", "contact form"]
+  confidence_rule: "high when schema Medical* + GBP health category + treatment/appointment queries agree"
+
+extra_skills:
+  - seo-local
+  - local-gbp
+  - local-reviews
+  - geo-schema
+  - social-compliance
+
+extra_checks:
+  - "YMYL trust signals: named author, medical reviewer, credentials and review date"
+  - "Claim safety: no outcome guarantees; claims supported by cited sources"
+  - "Appointment funnel: service page -> booking -> confirmation, track drop-off"
+  - "Local pack visibility for 'near me' and speciality queries"
+  - "Review sensitivity: response policy and consent before reusing patient stories"
+
+extra_sections:
+  - "Trust, credentials & medical claims"
+  - "Patient acquisition funnel"
+
+extra_tasks:
+  - "Add author/reviewer credentials and dateModified to top medical pages"
+  - "Verify every health claim against a current authoritative source"
+  - "Enable appointment tracking and a compliant review-response template"
+
+extra_page_types:
+  - "condition page"
+  - "treatment / procedure page"
+  - "practitioner bio"
+  - "location page"
+  - "patient FAQ"
+
+extra_measurement:
+  - "appointment requests (30 days)"
+  - "local pack rank for top speciality queries (weekly manual log)"
+  - "review velocity and response rate (30 days)"
+
+notes: "Regulated claims: never publish unverified medical advice or patient outcomes. This pack adds checks, not exceptions to the core evidence rules."

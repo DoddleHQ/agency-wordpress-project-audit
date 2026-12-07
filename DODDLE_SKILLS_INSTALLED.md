@@ -25,7 +25,7 @@ do not overwrite the SEO/GEO pack's `common/` files. No social skill references 
 **Core vs vertical:** core skills are SEO/GEO, Local, Social, Content, Marketing and the custom
 agency skill. Travel skills are optional and loaded only via `verticals/travel/manifest.yaml` after
 the audit classifies the site. `verticals/_TEMPLATE/` is the blank manifest for any other industry;
-`verticals/ecommerce/` is a second example. See
+`ecommerce`, `healthcare`, `legal`, `saas` and `local-services` are further examples. See
 `.claude/skills/agency-project-audit/references/vertical-adaptation.md`.
 
 ## Current inventory

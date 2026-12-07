@@ -1,0 +1,50 @@
+name: local-services
+display_name: "Local service business"
+version: 1.0.0
+description: "Optional additions for trades, home services and other service-area businesses"
+
+detection:
+  url_patterns: ["/services/*", "/service-areas/*", "/locations/*", "/reviews/*", "/quote/"]
+  schema_types: ["LocalBusiness", "HomeAndConstructionBusiness", "Service", "Review"]
+  gbp_categories: ["Contractor", "Plumber", "Electrician", "HVAC contractor", "Cleaning service", "Roofing contractor"]
+  query_terms: ["near me", "cost", "quote", "emergency", "same day", "best"]
+  conversion_signals: ["call tracking", "quote request form", "scheduling", "booking"]
+  confidence_rule: "high when LocalBusiness/Service schema + trade GBP category + 'near me'/quote queries agree"
+
+extra_skills:
+  - seo-local
+  - local-gbp
+  - local-pages
+  - local-reviews
+  - local-booking
+  - local-ads
+
+extra_checks:
+  - "Service-area and location pages: unique content, NAP consistency, no doorway pages"
+  - "Local pack visibility for city + service queries"
+  - "Review velocity, response coverage and star rating trend"
+  - "Quote/booking funnel: service page -> quote -> booked job"
+  - "Urgency intent ('emergency', 'same day') handled with clear hours and CTA"
+
+extra_sections:
+  - "Service area & map pack"
+  - "Quote / booked-job funnel"
+
+extra_tasks:
+  - "Build or differentiate service-area pages; canonicalise thin duplicates"
+  - "Add call and quote-request tracking with per-location attribution"
+  - "Set a review-request and response cadence after completed jobs"
+
+extra_page_types:
+  - "service page"
+  - "location / service-area page"
+  - "review or testimonial page"
+  - "quote form page"
+  - "emergency / after-hours page"
+
+extra_measurement:
+  - "calls from GBP (30 days)"
+  - "quote requests and booked jobs (30 days)"
+  - "review velocity and rating (30 days)"
+
+notes: "Never fabricate service areas, credentials or reviews. Location pages must contain genuinely unique local information."
