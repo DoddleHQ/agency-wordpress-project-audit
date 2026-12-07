@@ -24,3 +24,6 @@ __pycache__/
 *.zip
 *.tar
 *.gz
+
+# Fresh audit data (raw exports may contain sensitive business data)
+/audit-data-2026-12/

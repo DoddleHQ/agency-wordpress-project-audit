@@ -1,0 +1,30 @@
+id: agency.project.full-audit
+version: 1.0.0
+kind: skill
+engine: doddle-os>=1.0
+description: "Full 360° agency project audit that produces a frozen evidence record plus an executable work pack"
+inputs:
+  - {name: domain, type: string, required: true, description: "Root domain to audit"}
+  - {name: current_window, type: string, required: true, description: "Current measurement window"}
+  - {name: comparison_window, type: string, required: false, description: "Identical-length comparison window"}
+  - {name: first_party_files, type: list, required: false, description: "GSC, GBP and analytics exports"}
+  - {name: goal, type: string, required: true, description: "Commercial outcome, e.g. enquiries or bookings"}
+  - {name: owners, type: list, required: false, description: "Roles that will execute the handoff"}
+outputs:
+  - {name: evidence_record, type: markdown, description: "Frozen full-project audit report"}
+  - {name: work_pack, type: directory, description: "execution/ with register, decisions, playbooks, baseline, changelog"}
+  - {name: content_workstream, type: directory, description: "content/ strategy, calendars and GBP plans"}
+  - {name: verification, type: json, description: "agency_audit.py check envelope"}
+tools:
+  - {id: doddle.tool.cli.dseo, required: false, fallback: manual_review}
+  - {id: doddle.tool.cli.dsocial, required: false, fallback: manual_review}
+  - {id: agency.tool.cli.audit_check, required: true, fallback: manual_review}
+  - {id: doddle.tool.v1.gsc.getSearchAnalytics, required: false, fallback: user_export}
+  - {id: doddle.tool.v1.ga4.getReport, required: false, fallback: not_available}
+nodes:
+  - {id: frame, type: agent, ref: agency-project-audit, needs: [inputs], produces: [scope]}
+  - {id: intake, type: tool, ref: agency.tool.cli.audit_check, needs: [scope], produces: [verification]}
+  - {id: measure, type: skill, ref: layer-skills, needs: [intake], produces: [findings]}
+  - {id: report, type: agent, ref: agency-project-audit, needs: [findings], produces: [evidence_record]}
+  - {id: handoff, type: skill, ref: agency-project-audit, needs: [evidence_record], produces: [work_pack, content_workstream]}
+on_fail: {retry: 1, fallback: manual_review}

@@ -1,0 +1,20 @@
+URL,Cluster,Clicks 30d,Impressions 30d,CTR / state,Priority,Action,Task ID,Status
+/traveliq/chandigarh-to-shimla/,How-to-reach,26,20072,0.13%,P0,CTR rewrite + route FAQ,001,BACKLOG
+/destination/jwalamukhi/,Destinations,11,7572,0.15%,P0,Temple timings + product link,"001, 006",BACKLOG
+/traveliq/things-to-do-in-kalpa-kinnaur/,Destinations,12,6553,0.18%,P0,CTR rewrite + visuals,001,BACKLOG
+/traveliq/himachal-in-november/,Seasonal,16,NOT AVAILABLE,404,P0,301 to live equivalent,004,BACKLOG
+/traveliq/shakti-peeth-in-himachal-pradesh/,Pilgrimage,136,3743,3.63%,P1,DEFEND — investigate -57 clicks first,011,BACKLOG
+/tour/himachal-shakti-peeth-devi-darshan/,Pilgrimage,39,408,9.56%,P1,"DEFEND — add proof, no rewrite",011,BACKLOG
+/traveliq/delhi-to-dharamshala/,How-to-reach,6 (was 17),2306,0.09%,P1,Answer-first train guide + FAQ,001,BACKLOG
+/traveliq/delhi-to-kasol-trip-guide/,How-to-reach,5,4608,0.11%,P1,Snap CTR fix + route table,001,BACKLOG
+/tour/manali-tour-package-from-chennai-by-train/,Packages,19,1846,1.03%,P1,Ex-city itinerary proof,013,BACKLOG
+/traveliq/himachal-pradesh-in-october/,Seasonal,0 (was 8),418,1.91%,P1,Refresh 2026 dates + interlinks,023,BACKLOG
+/tour/dalhousie-khajjiar-tour-package/,Packages,28,927,3.02%,P2,Proof + 3-day itinerary,013,BACKLOG
+/tour/manali-package-for-3-days/,Packages,26,525,4.95%,P2,"Itinerary depth, price gate",013,BACKLOG
+/tour/shimla-manali-package-from-surat/,Packages,15,106,14.15%,P2,Verify transit facts before edit,"015, 013",BACKLOG
+/destination/,Archive,NOT AVAILABLE,NOT AVAILABLE,63 words,P0,Template: H1 + meta + expand/noindex,005,BACKLOG
+/culture/,Archive,NOT AVAILABLE,NOT AVAILABLE,67 words,P0,Template: H1 + meta + expand/noindex,005,BACKLOG
+/adventure-explore/,Archive,NOT AVAILABLE,NOT AVAILABLE,100 words,P0,Template: H1 + meta + expand/noindex,005,BACKLOG
+17 x /travel/* legacy articles,Legacy,NOT AVAILABLE,NOT AVAILABLE,404,P1,301 to live equivalents,009,BACKLOG
+41 x /destination/* pages,Destinations,NOT AVAILABLE,NOT AVAILABLE,thin / no H1,P0,Template fix then triage,005,BACKLOG
+Full 245-post inventory,Blog,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,P1,"Export from crawl/sitemap, add rows",021,BACKLOG
