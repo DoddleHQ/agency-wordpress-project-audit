@@ -1,39 +1,79 @@
-# HPTT SEO / Tour Optimization Workspace
+# DoddleOS — Agency Project Audit
 
-Local working repository for `hptourtravel.com` — focused on money pages (`/tour/*`) and tour categories (`/tours/*`).
+Standalone, agent-agnostic skill pack for running a **full 360° project audit** on any client site
+and turning it into an executable work pack.
 
-## Start here
+## What's in this repo
 
-1. `HPTT_MONEY_PAGES_REWRITES.md` — strategy and prioritized rewrite queue.
-2. `HPTT_TOUR_CORPUS_PLAN.md` — full 147-product corpus audit.
-3. `HPTT_KEYWORD_GAP_MAP.md` — GSC-backed keyword/CTR findings.
-4. `HPTT_TOUR_CATEGORY_TEMPLATE.md` — category architecture blueprint.
-5. `HPTT_EX_CITY_PACKAGE_TEMPLATE.md` — ex-city product architecture blueprint.
-6. `implementation/README.md` — WordPress handoff files and blockers.
+| Path | Contents |
+|---|---|
+| `.claude/skills/` | 75 DoddleOS skills — SEO/GEO, Local, Travel, Social, partial Marketing, and the custom `agency-project-audit` |
+| `.claude/agents/` | 18 agents (SEO, GEO, Local, Social, agency roles) |
+| `.opencode/commands/` | 41 slash commands in six groups: `seo`, `geo`, `local`, `travel`, `social`, `content`, `agency` |
+| `scripts/` | Three stdlib-only toolkits: `dseo`, `dsocial`, `agency_audit.py` |
+| `DODDLE_SKILLS_INSTALLED.md` | Full installed inventory with versions and smoke tests |
 
-## Directory map
+No client data, exports, drafts or audit reports are included in this repository.
 
-- `publish/` — cleaned standalone HTML prototypes. FAQ schema is synchronized with visible FAQ copy. These still need factual/price approval before WordPress publication.
-- `implementation/` — SEO deltas, Rank Math candidate CSV, schema fragments, redirect map.
-- `wordpress/` — selector-level Tripgo template patch map (actual child-theme files not present).
-- `scripts/` — repeatable offline QA and publish-preparation tools.
-- `hptourtravel.com-Performance-on-Search-2026-11-18/` — raw GSC exports (queries, pages, devices, countries, chart).
-- `*.html` (root) — source drafts; some contain internal publishing notes and must not be copied wholesale into WordPress.
+## The product skill
 
-## Commands
+`agency-project-audit` (`agency.project.full-audit`) covers the whole engagement:
+
+1. Frame the property, windows, goal and missing sources.
+2. Validate intake with `agency_audit.py check` (including GSC row-cap detection).
+3. Measure Search, Technical/PageSpeed, Local/GBP, GEO, Off-page, Conversion, Content and Social.
+4. Write a frozen evidence record with tagged evidence classes.
+5. Produce an execution pack (issue register, decision log, playbooks, baseline, changelog).
+6. Produce a content/social workstream (strategy, editorial calendar, social calendar, GBP plans).
+7. Prioritise by impact ÷ effort and verify with like-for-like re-measurement.
+
+Reference files: `data-intake.md`, `evidence-rules.md`, `workstream-map.md`, `handoff-template.md`,
+`verification.md`. Blueprint: `blueprint.yaml`.
+
+## Install
+
+OpenCode reads `.claude/skills/` directly:
 
 ```bash
-# Validate cleaned HTML (title/meta/H1/JSON-LD/FAQ visibility/links/alt)
-python3 scripts/qa_html.py publish
-
-# Rebuild a cleaned file from a source draft and sync FAQ schema
-python3 scripts/prepare_publish.py source.html publish/output.html https://www.hptourtravel.com/canonical-url/
+git clone https://github.com/DoddleHQ/doddle-agency-project-audit.git
+cp -R doddle-agency-project-audit/.claude/skills/*  your-project/.claude/skills/
+cp -R doddle-agency-project-audit/.claude/agents/*  your-project/.claude/agents/
+cp -R doddle-agency-project-audit/.opencode/commands/* your-project/.opencode/commands/
+cp -R doddle-agency-project-audit/scripts/* your-project/scripts/
 ```
 
-## Current status
+## Use
 
-- Git baseline: `571e263`
-- Cleaned publish files: 5
-- Offline QA: 0 errors (one expected WordPress-only pagination warning)
-- Live site changes made by this repository: **none**
-- Blocking decisions: WooCommerce price basis (Manali / Surat / Kolkata), fare verification, redirect approval, WP/Rank Math access.
+```bash
+/agency/full-audit <domain> <current-window> <comparison-window> <goal>
+```
+
+Drill-downs: `/seo/*`, `/geo/*`, `/local/*`, `/travel/*`, `/social/*`, `/content/*`.
+
+## Toolkits
+
+Python ≥3.9, standard library only.
+
+```bash
+python3 scripts/agency_audit.py check <workspace>     # intake gate + GSC cap detection
+python3 scripts/dseo version                          # SEO/GEO evidence
+python3 scripts/dsocial doctor                        # social evidence
+```
+
+`dseo` commands include `audit`, `score`, `gsc-import`, `cannibalize`, `report`.
+`dsocial` commands include `calendar`, `specs`, `validate-post`, `hashtags`, `audit`, `report`.
+
+## Rules
+
+- Evidence classes stay separate: `live`, `deterministic`, `third-party`, `stale`, `not available`, `decision`.
+- No fabricated prices, ratings, rankings, traffic, budgets or platform limits.
+- Same window and dimensions for every comparison.
+- Agents may move work to `VERIFY`; only QA moves to `DONE`, with a changelog row.
+- No live site change without human approval.
+
+## Sources
+
+- [DoddleHQ/DoddleOS](https://github.com/DoddleHQ/DoddleOS)
+- [DoddleHQ/doddle-social-media-skills](https://github.com/DoddleHQ/doddle-social-media-skills)
+
+License: MIT (upstream DoddleOS packs); custom skill in this repo is MIT.

@@ -25,5 +25,17 @@ __pycache__/
 *.tar
 *.gz
 
-# Fresh audit data (raw exports may contain sensitive business data)
-/audit-data-2026-12/
+# Client workspace artifacts — never part of the standalone skill product
+/audit-data-*/
+/content/
+/execution/
+/AGENTS.md
+/*_*.md
+/*.csv
+/*.html
+/doddle-travel-skills-reference/
+/implementation/
+/publish/
+/wordpress/
+/scripts/prepare_publish.py
+/scripts/qa_html.py
