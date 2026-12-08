@@ -36,6 +36,12 @@ the audit classifies the site. `verticals/_TEMPLATE/` is the blank manifest for 
 the upstream `wordpress-agent-skills` pack is optional and not installed here. See
 `.claude/skills/agency-project-audit/references/platform-adaptation.md`.
 
+## Not installed: WordPress
+
+The DoddleOS WordPress pack (`wordpress-agent-skills`, 20 skills + 3 agents) is
+**GPL-2.0-or-later**, so it is deliberately not vendored here - install it separately (see the
+README's *WordPress sites* section) to keep this repository MIT.
+
 ## Current inventory
 
 Full details are also generated in the client workspace as `execution/06-SKILLS-INVENTORY.md`

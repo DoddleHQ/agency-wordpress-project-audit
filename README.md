@@ -74,6 +74,22 @@ python3 your-project/scripts/dseo doctor
 python3 your-project/scripts/dsocial doctor
 ```
 
+## WordPress sites
+
+This repository does **not** bundle WordPress skills, despite its name. The DoddleOS WordPress
+pack (`wordpress-agent-skills`, 20 skills + 3 agents) is **GPL-2.0-or-later**, so it is installed
+separately instead of being vendored here, which keeps this repository MIT-licensed:
+
+```bash
+test -d "$HOME/.doddleos/.git" || git clone --depth 1 https://github.com/DoddleHQ/DoddleOS.git "$HOME/.doddleos"
+mkdir -p your-project/.claude/skills your-project/.claude/agents
+rsync -a --ignore-existing "$HOME/.doddleos/wordpress-agent-skills/.claude/skills/" your-project/.claude/skills/
+rsync -a --ignore-existing "$HOME/.doddleos/wordpress-agent-skills/.claude/agents/" your-project/.claude/agents/
+```
+
+The WordPress pack's own `LICENSE` and `UPSTREAM.md` govern its use (GPL-2.0-or-later, ©
+WordPress Contributors). Keep them with any copy.
+
 ## Use
 
 ```bash
