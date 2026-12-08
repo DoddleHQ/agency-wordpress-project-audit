@@ -28,6 +28,11 @@ the audit classifies the site. `verticals/_TEMPLATE/` is the blank manifest for 
 `ecommerce`, `healthcare`, `legal`, `saas` and `local-services` are further examples. See
 `.claude/skills/agency-project-audit/references/vertical-adaptation.md`.
 
+**Platform packs:** `platforms/` holds optional stack manifests (`wordpress`, `shopify`, `magento`,
+`wix`, `squarespace`, `webflow`, plus `_TEMPLATE`). No platform skill is required by the core audit;
+the upstream `wordpress-agent-skills` pack is optional and not installed here. See
+`.claude/skills/agency-project-audit/references/platform-adaptation.md`.
+
 ## Current inventory
 
 Full details also in `execution/06-SKILLS-INVENTORY.md`.

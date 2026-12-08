@@ -13,6 +13,7 @@
 | Social | `social-strategy`, `social-content-calendar`, `social-repurposing`, `social-analytics`, `social-compliance` | `dsocial calendar/specs/validate-post/audit/report` | — (linked) | Social execution, measurement | Social plan, calendar, GBP plan |
 | Project/repo | `agency-project-audit` | git, file inventory | §11 | Repo hygiene, skill inventory | — |
 | Vertical (optional) | manifest in `verticals/<name>/` | vertical's own checks | extra sections | extra tasks | extra page types/KPIs |
+| Platform (optional) | manifest in `platforms/<name>/` | platform markers from crawl/HTML | extra sections | extra tasks | extra page types/KPIs |
 
 ## Slash commands
 

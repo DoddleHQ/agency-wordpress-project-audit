@@ -23,6 +23,7 @@ cp -R .claude/skills/.   <your-project>/.claude/skills/
 cp -R .claude/agents/.   <your-project>/.claude/agents/
 cp -R .opencode/commands/. <your-project>/.opencode/commands/
 cp -R verticals/.        <your-project>/verticals/
+cp -R platforms/.        <your-project>/platforms/
 cp -R scripts/.          <your-project>/scripts/
 chmod +x <your-project>/scripts/dseo <your-project>/scripts/dsocial <your-project>/scripts/agency_audit.py
 ```
@@ -41,7 +42,9 @@ frontmatter `description` is already present). Alternatively install the upstrea
 /plugin install doddle-seo-geo-skills
 ```
 
-The custom `agency-project-audit` skill and the `verticals/` manifests are in this repo only.
+The custom `agency-project-audit` skill, the `verticals/` manifests and the `platforms/` manifests
+are in this repo only. The upstream `wordpress-agent-skills` pack is optional — install it only for
+WordPress work that needs its `wp-*` skills or agents.
 
 ## 4. Install toolkits
 
@@ -56,11 +59,16 @@ python3 scripts/agency_audit.py check .
 Expected: `dseo` reports toolkit `doddle-seo-geo`, `dsocial` reports `doctor` checks OK, and
 `agency_audit.py` returns an envelope with `ok: true`.
 
-## 5. Install vertical packs
+## 5. Install vertical and platform packs
 
-All verticals are optional. Copy `verticals/_TEMPLATE/` to `verticals/<name>/` to add one; the
-core audit works with no vertical at all. The bundled examples are `travel`, `ecommerce`,
-`healthcare`, `legal`, `saas` and `local-services`.
+All packs are optional. Copy `verticals/_TEMPLATE/` or `platforms/_TEMPLATE/` to add your own; the
+core audit works with no packs at all.
+
+- Verticals: `travel`, `ecommerce`, `healthcare`, `legal`, `saas`, `local-services`.
+- Platforms: `wordpress`, `shopify`, `magento`, `wix`, `squarespace`, `webflow`.
+
+A manifest is usually enough. Install a real platform skill only when the platform needs its own
+agent behaviour or tools — for example the optional upstream `wordpress-agent-skills` pack.
 
 ## 6. Verify the installation
 

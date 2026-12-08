@@ -1,0 +1,45 @@
+name: wix
+display_name: "Wix"
+version: 1.0.0
+description: "Optional additions for Wix-hosted sites"
+
+detection:
+  url_patterns: ["/_functions/", "/site/*", "wixsite.com"]
+  response_headers: ["x-wix-request-id", "server: wix"]
+  html_markers: ["wix", "static.wixstatic.com", "data-mesh-id"]
+  script_markers: ["static.wixstatic.com", "wix-code-engine"]
+  schema_types: ["WebSite", "Organization", "LocalBusiness"]
+  confidence_rule: "high when wixstatic.com assets and Wix headers/markers agree; otherwise unknown"
+
+extra_skills:
+  - seo-technical
+  - seo-onpage
+  - geo-schema
+
+extra_checks:
+  - "SEO settings in the platform: page titles, meta descriptions, URL slugs"
+  - "Custom-code and app footprint: unused scripts, third-party embeds, page weight"
+  - "Redirect rules and canonical handling available in the platform settings"
+  - "Mobile rendering and field-data gaps for hosted pages"
+  - "Structured data emitted by the platform vs custom JSON-LD duplication"
+
+extra_sections:
+  - "Hosted-platform SEO settings"
+
+extra_tasks:
+  - "Correct page-level SEO settings for the highest-impression URLs"
+  - "Remove unused custom code/apps and re-measure mobile lab metrics"
+  - "Verify redirects and canonicals in platform settings"
+
+extra_page_types:
+  - "hosted page"
+  - "collection/item page"
+  - "booking or contact page"
+
+extra_measurement:
+  - "mobile lab LCP/TTI after app cleanup"
+  - "indexed page count vs site map"
+
+upstream_pack: null
+
+notes: "Some settings require platform access; mark them not available rather than guessing."

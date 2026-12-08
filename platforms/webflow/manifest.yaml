@@ -1,0 +1,47 @@
+name: webflow
+display_name: "Webflow"
+version: 1.0.0
+description: "Optional additions for Webflow sites and CMS collections"
+
+detection:
+  url_patterns: ["webflow.io", "/blog/*", "/templates/*"]
+  response_headers: ["x-webflow-site-id", "server: webflow"]
+  html_markers: ["webflow.css", "w-", "data-wf-page"]
+  script_markers: ["/js/webflow.js", "assets.website-files.com", "cdn.prod.website-files.com"]
+  schema_types: ["WebSite", "Organization", "Article", "Product"]
+  confidence_rule: "high when webflow.js/webflow.css and Webflow asset host agree; otherwise unknown"
+
+extra_skills:
+  - seo-programmatic
+  - seo-technical
+  - seo-onpage
+  - content-strategy
+
+extra_checks:
+  - "CMS collection templates: duplicate/near-duplicate item pages and thin content"
+  - "CMS fields mapped to title, meta description, H1 and structured data"
+  - "Custom code/emject footprint and render-blocking assets"
+  - "Staging/domain settings: canonical host and noindex on webflow.io subdomain"
+  - "Form and booking integrations: CTA tracking and redirect handling"
+
+extra_sections:
+  - "CMS collections & custom code"
+
+extra_tasks:
+  - "Map CMS fields to SEO fields and fix template-level defects"
+  - "Expand or noindex thin collection items"
+  - "Verify canonical host and remove staging indexation"
+
+extra_page_types:
+  - "CMS collection page"
+  - "CMS item page"
+  - "static page"
+  - "blog article"
+
+extra_measurement:
+  - "thin collection-item count on re-crawl"
+  - "indexed pages on production host vs staging subdomain"
+
+upstream_pack: null
+
+notes: "Do not assume CMS capabilities without evidence; request a field map or export when needed."

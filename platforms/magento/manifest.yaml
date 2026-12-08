@@ -1,0 +1,47 @@
+name: magento
+display_name: "Magento / Adobe Commerce"
+version: 1.0.0
+description: "Optional additions for Magento storefronts"
+
+detection:
+  url_patterns: ["/catalog/product/*", "/checkout/*", "/customer/*", "/media/catalog/"]
+  response_headers: ["x-magento-cache", "x-powered-by: magento"]
+  html_markers: ["Magento_", "data-magento", "requirejs-config"]
+  script_markers: ["/static/frontend/", "/pub/static/", "mage/"]
+  schema_types: ["Product", "Offer", "BreadcrumbList", "ItemList"]
+  confidence_rule: "high when catalog/product URLs and Magento static assets agree; otherwise unknown"
+
+extra_skills:
+  - seo-ecommerce
+  - seo-technical
+  - seo-schema
+
+extra_checks:
+  - "Layered/faceted navigation: crawl control, canonicals and parameter handling"
+  - "Product and category template defects (titles, metas, H1, duplicates)"
+  - "Product/Offer schema and price/availability accuracy from first-party data"
+  - "Cache/indexer health signals where observable; page weight from theme assets"
+  - "Checkout funnel and cart-step redirects"
+
+extra_sections:
+  - "Catalog architecture & faceted navigation"
+  - "Commerce funnel"
+
+extra_tasks:
+  - "Canonicalise filtered/layered URLs and block crawl traps"
+  - "Fix category/product templates at theme level"
+  - "Verify schema price/currency against the product export"
+
+extra_page_types:
+  - "product detail page"
+  - "category page"
+  - "layered-navigation view"
+  - "checkout page"
+
+extra_measurement:
+  - "crawl-budget spent on parameterised URLs"
+  - "checkout step rates (30 days)"
+
+upstream_pack: null
+
+notes: "Do not claim cache/indexer faults without evidence; report only what the crawl or export shows."

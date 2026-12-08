@@ -28,6 +28,7 @@ of these exist and flags capped GSC exports.
 | `goal` | `qualified enquiries` | Commercial outcome, not clicks |
 | `owners` | SEO, developer, content, GBP manager, business owner, QA | Roles, not person names |
 | `vertical` | `travel` / `general` | From evidence, never from a prior client |
+| `platform` | `wordpress` / `unknown` | From URL, header, HTML, script markers — never from installed skills |
 
 If a window or base is unknown, write `not available` and do not compute a delta.
 
@@ -65,6 +66,18 @@ No API key is needed for `dseo`, `dsocial` or `agency_audit.py`.
 To add a vertical, copy `verticals/_TEMPLATE/`, fill the manifest, document it in its folder, and
 add genuinely reusable skills if needed. Do not edit the core skill.
 
+### Platform configuration
+
+1. During Phase 0, classify the stack from URL patterns, response headers, HTML/script markers and
+   template signatures. Record `platform` + confidence + evidence; use `unknown` if none agree.
+2. Load `platforms/<name>/manifest.yaml` only after classification. If it does not exist, run
+   core-only and record the gap.
+3. Apply only additive keys; a platform may not rewrite evidence classes, the report skeleton,
+   prioritisation or QA states.
+4. Prefer a manifest using core skills. Install a real platform skill only when the platform needs
+   its own agent behaviour or tools (e.g. optional upstream `wordpress-agent-skills`).
+5. To add a platform, copy `platforms/_TEMPLATE/` and fill the manifest. No core edits.
+
 ## 5. Evidence and QA settings
 
 - Classes: `live`/`[VERIFIED]`, `deterministic`, `third-party`, `stale`, `not available`, `decision`.
@@ -99,5 +112,6 @@ python3 scripts/dseo version && python3 scripts/dsocial doctor
 | Comparing a capped export with an uncapped one | Re-export with identical dimensions or compare clicks only |
 | Treating a public GBP page as a completeness score | Owner/API fields only |
 | Assuming travel because the travel skills are installed | Classify from site evidence; otherwise `general` |
+| Assuming WordPress/Shopify from installed skills | Classify from URL, header, HTML and script markers; otherwise `unknown` |
 | Reporting a lab speed win as a field-data win | CrUX needs ~28 days; keep task at `VERIFY` |
 | Putting client exports in the public product repo | Keep them in a gitignored client workspace |

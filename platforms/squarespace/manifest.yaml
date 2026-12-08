@@ -1,0 +1,46 @@
+name: squarespace
+display_name: "Squarespace"
+version: 1.0.0
+description: "Optional additions for Squarespace-hosted sites"
+
+detection:
+  url_patterns: ["squarespace.com", "/s/", "/blog/*"]
+  response_headers: ["server: squarespace", "x-squarespace"]
+  html_markers: ["squarespace", "static1.squarespace.com", "data-section-id"]
+  script_markers: ["static1.squarespace.com", "sqs-"]
+  schema_types: ["WebSite", "Organization", "Article"]
+  confidence_rule: "high when Squarespace static assets and headers agree; otherwise unknown"
+
+extra_skills:
+  - seo-technical
+  - seo-onpage
+  - geo-schema
+
+extra_checks:
+  - "Per-page SEO settings: title, description, URL slug and social cards"
+  - "Collection/item structure and duplicate templates"
+  - "Third-party code injection footprint and page weight"
+  - "Redirects and canonical handling available in the platform"
+  - "Blog/article author and publish-date signals for E-E-A-T"
+
+extra_sections:
+  - "Hosted-platform SEO settings"
+
+extra_tasks:
+  - "Fix SEO settings on the highest-impression pages"
+  - "Consolidate duplicate collection/item templates"
+  - "Reduce injected code weight and re-measure mobile lab metrics"
+
+extra_page_types:
+  - "collection page"
+  - "item page"
+  - "blog article"
+  - "cover / landing page"
+
+extra_measurement:
+  - "indexed page count vs intended pages"
+  - "mobile lab LCP after code cleanup"
+
+upstream_pack: null
+
+notes: "Report only settings observable in the public HTML or supplied by the client."

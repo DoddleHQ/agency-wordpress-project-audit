@@ -1,0 +1,47 @@
+name: wordpress
+display_name: "WordPress"
+version: 1.0.0
+description: "Optional additions for WordPress sites, including plugin/theme and shared-template checks"
+
+detection:
+  url_patterns: ["/wp-content/*", "/wp-admin/", "/?p="]
+  response_headers: ["wp-engine", "x-powered-by: wordpress"]
+  html_markers: ["meta name=generator content=WordPress", "wp-json", "wp-embed"]
+  script_markers: ["/wp-includes/", "/wp-content/plugins/", "/wp-content/themes/"]
+  schema_types: ["WebSite", "Organization", "Article", "Product"]
+  confidence_rule: "high when /wp-content/ assets and wp-json agree; otherwise unknown"
+
+extra_skills:
+  - seo-technical
+  - seo-onpage
+  - seo-schema
+  - geo-schema
+
+extra_checks:
+  - "Shared theme/template defects: H1, meta description, title length, heading hierarchy"
+  - "Plugin/app footprint: unused CSS/JS, render-blocking assets, cache setup"
+  - "SEO plugin settings: titles, canonicals, schema entities, archive noindex"
+  - "Editorial content: author/date signals and E-E-A-T on money pages"
+  - "Booking/commerce plugin pages: parameterised variants and canonical handling"
+
+extra_sections:
+  - "Theme, plugin & SEO-plugin configuration"
+
+extra_tasks:
+  - "Fix shared templates rather than individual pages"
+  - "Canonicalise parameterised booking/product variants"
+  - "Apply archive settings (noindex subpages, curated first page)"
+
+extra_page_types:
+  - "theme template"
+  - "plugin-generated archive"
+  - "booking/product variant"
+  - "editorial post"
+
+extra_measurement:
+  - "template-level issue counts on re-crawl"
+  - "mobile lab LCP/TTI after asset cleanup"
+
+upstream_pack: wordpress-agent-skills
+
+notes: "The upstream wp-* skill pack is optional and only needed for API/theme/deployment work. Install it from DoddleHQ/DoddleOS when a WordPress audit requires those capabilities."

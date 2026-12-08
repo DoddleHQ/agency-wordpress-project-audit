@@ -1,0 +1,23 @@
+name: _TEMPLATE
+display_name: "Platform / CMS name"
+version: 1.0.0
+description: "One-line scope of this platform pack"
+
+detection:
+  url_patterns: ["/example/*"]
+  response_headers: ["Example-Server"]
+  html_markers: ["meta generator tag value"]
+  script_markers: ["example-cdn.com"]
+  schema_types: ["Organization", "WebSite"]
+  confidence_rule: "high when >=3 signal groups agree; otherwise unknown"
+
+extra_skills: []
+extra_checks: []
+extra_sections: []
+extra_tasks: []
+extra_page_types: []
+extra_measurement: []
+
+upstream_pack: null
+
+notes: "List platform constraints here. Additions only — never rewrite core audit rules."

@@ -1,0 +1,48 @@
+name: shopify
+display_name: "Shopify"
+version: 1.0.0
+description: "Optional additions for Shopify storefronts"
+
+detection:
+  url_patterns: ["/products/*", "/collections/*", "/cart", "/pages/*"]
+  response_headers: ["x-shopify-stage", "server: cloudflare (shopify)"]
+  html_markers: ["cdn.shopify.com", "Shopify.section", "shopify://"]
+  script_markers: ["cdn.shopify.com/s/files/", "shopify-buy"]
+  schema_types: ["Product", "Offer", "ItemList", "Organization"]
+  confidence_rule: "high when /products/ + Shopify CDN markers agree; otherwise unknown"
+
+extra_skills:
+  - seo-ecommerce
+  - seo-technical
+  - seo-onpage
+  - seo-schema
+
+extra_checks:
+  - "Theme-level title/meta/H1 defects across product and collection templates"
+  - "App footprint: unused JS/CSS, third-party scripts and page-weight contribution"
+  - "Product/Offer schema emitted by the theme; no duplicate review markup"
+  - "Variant and collection canonicals; filtered URL handling"
+  - "Checkout and cart funnel; redirect chains before checkout"
+
+extra_sections:
+  - "Theme & app footprint"
+  - "Catalog and checkout"
+
+extra_tasks:
+  - "Fix product/collection templates once rather than page by page"
+  - "Remove unused app scripts and canonicalise filtered URLs"
+  - "Add missing Product/Offer fields where first-party data exists"
+
+extra_page_types:
+  - "product page"
+  - "collection page"
+  - "policy / information page"
+  - "blog article"
+
+extra_measurement:
+  - "product rich-result eligibility"
+  - "add-to-cart and checkout step rates (30 days)"
+
+upstream_pack: null
+
+notes: "Never infer competitor pricing or inventory; use the store's own exports."

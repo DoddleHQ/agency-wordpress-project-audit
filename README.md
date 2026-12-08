@@ -10,13 +10,20 @@ and turning it into an executable work pack.
 | `.claude/skills/` | 75 DoddleOS skills — core SEO/GEO, Local, Social, Content, partial Marketing, the custom `agency-project-audit`, plus optional vertical skills |
 | `.claude/agents/` | 18 agents (SEO, GEO, Local, Social, agency roles) |
 | `.opencode/commands/` | 41 slash commands: core `seo`, `geo`, `local`, `social`, `content`, `agency`; optional vertical `travel` |
-| `verticals/` | Optional industry packs with a blank template, travel and ecommerce examples |
+| `verticals/` | Optional industry packs — template, travel, ecommerce, healthcare, legal, SaaS, local services |
+| `platforms/` | Optional stack packs — template, WordPress, Shopify, Magento, Wix, Squarespace, Webflow |
 | `scripts/` | Three stdlib-only toolkits: `dseo`, `dsocial`, `agency_audit.py` |
 | `DODDLE_SKILLS_INSTALLED.md` | Full installed inventory with versions and smoke tests |
 
-**No vertical is assumed.** The audit classifies the website from URL taxonomy, schema, GBP
-category, query language and conversion signals, then loads a vertical manifest. If nothing
-matches, it runs core-only (`general`).
+**Nothing is assumed.** The audit classifies the website's vertical from URL taxonomy, schema, GBP
+category, query language and conversion signals, and its platform from URL patterns, headers, HTML
+and script markers. It then loads the matching manifests. If nothing matches, it runs core-only
+(`general` / `unknown`).
+
+You do **not** need a full skill per platform. A `platforms/<name>/manifest.yaml` covers checks,
+sections, tasks and page types using core skills. A real skill is only justified when the platform
+needs its own agent behaviour or tools (the upstream `wordpress-agent-skills` pack is an optional
+example).
 
 No client data, exports, drafts or audit reports are included in this repository.
 
@@ -33,7 +40,8 @@ No client data, exports, drafts or audit reports are included in this repository
 7. Prioritise by impact ÷ effort and verify with like-for-like re-measurement.
 
 Reference files: `data-intake.md`, `evidence-rules.md`, `vertical-adaptation.md`,
-`workstream-map.md`, `handoff-template.md`, `verification.md`. Blueprint: `blueprint.yaml`.
+`platform-adaptation.md`, `workstream-map.md`, `handoff-template.md`, `verification.md`.
+Blueprint: `blueprint.yaml`.
 
 ## Documentation
 
@@ -50,6 +58,7 @@ cp -R agency-wordpress-project-audit/.claude/skills/*  your-project/.claude/skil
 cp -R agency-wordpress-project-audit/.claude/agents/*  your-project/.claude/agents/
 cp -R agency-wordpress-project-audit/.opencode/commands/* your-project/.opencode/commands/
 cp -R agency-wordpress-project-audit/verticals/* your-project/verticals/
+cp -R agency-wordpress-project-audit/platforms/* your-project/platforms/
 cp -R agency-wordpress-project-audit/scripts/* your-project/scripts/
 ```
 
