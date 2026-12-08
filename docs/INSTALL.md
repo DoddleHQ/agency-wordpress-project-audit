@@ -77,7 +77,7 @@ agent behaviour or tools — for example the optional upstream `wordpress-agent-
 | Skill registered | Ask the harness for `agency-project-audit`, or run `/agency/full-audit --help` |
 | Commands visible | `/seo/*`, `/geo/*`, `/local/*`, `/social/*`, `/content/*`, `/agency/full-audit` |
 | Toolkits run | the three smoke commands above |
-| No client data | `git grep -Ei 'hptt|hptourtravel|shimla|manali' -- .` should return nothing |
+| No client data | Search the tracked tree for the client's domain and brand names — it should return nothing |
 
 ## Troubleshooting
 
