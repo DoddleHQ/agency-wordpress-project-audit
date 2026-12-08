@@ -1,4 +1,4 @@
-# DoddleOS — Agency Project Audit
+# DoddleOS — Agency Wordpress Project Audit
 
 Standalone, agent-agnostic skill pack for running a **full 360° project audit** on any client site
 and turning it into an executable work pack.
@@ -34,6 +34,11 @@ No client data, exports, drafts or audit reports are included in this repository
 
 Reference files: `data-intake.md`, `evidence-rules.md`, `vertical-adaptation.md`,
 `workstream-map.md`, `handoff-template.md`, `verification.md`. Blueprint: `blueprint.yaml`.
+
+## Documentation
+
+- [Installation](docs/INSTALL.md) — requirements, OpenCode / Claude Code install, toolkit smoke tests, troubleshooting
+- [Configuration](docs/CONFIGURATION.md) — per-client workspace, data sources, windows, vertical selection, QA settings
 
 ## Install
 

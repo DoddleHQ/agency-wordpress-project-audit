@@ -6,7 +6,7 @@ blueprint: ./blueprint.yaml
 description: "Run a full 360° project audit for a client site — SEO, GEO, local/GBP, content, social, technical, off-page and project status — then turn the findings into an executable work pack. Use when asked for a 'full project audit', 'site + marketing audit', 'agency audit', 'audit everything', or when a website needs one evidence-backed plan covering search, social and execution."
 ---
 
-# Agency Project Audit
+# Agency Wordpress Project Audit
 
 One audit, four evidence layers, one executable handoff. The output is **not just a report**: it is
 a frozen evidence record plus a work queue, decision log, role playbooks, baseline and changelog
