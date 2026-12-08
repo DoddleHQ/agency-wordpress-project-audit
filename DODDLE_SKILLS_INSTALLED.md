@@ -10,13 +10,16 @@ organised by group: core `/seo/…`, `/geo/…`, `/local/…`, `/social/…`, `/
 
 **75 skills · 41 commands · 18 agents · 3 toolkits** (74 + 1 custom skill)
 
+The per-pack agent counts add up to more than 18 because `copywriter`, `email-wizard` and
+`planner` ship in more than one pack; they are installed once, so 18 files are unique.
+
 | Pack | Version | Skills | Agents | Commands | Toolkit |
 |---|---|---:|---:|---:|---|
 | `doddle-seo-geo-skills` | 0.3.0 | 32 | 5 | 16 (seo, geo) | `dseo` v0.3.0 |
 | `doddle-local-skills` | 1.0.0 | 5 | 6 | 5 (local) | — |
-| `doddle-travel-skills` (optional vertical) | — | 6 | 6 | 6 (travel) | — |
+| `doddle-travel-skills` (optional vertical) | — | 6 | 5 | 6 (travel) | — |
 | `doddle-social-media-skills` | 0.1.0 | 30 | 5 | 3 (social) | `dsocial` v0.1.0 |
-| `doddle-marketing-skills` (partial) | 1.5.1 | 1 (`content-strategy`) | 0 | 10 (content) | — |
+| `doddle-marketing-skills` (partial) | 1.5.1 (skill; pack 1.6.0) | 1 (`content-strategy`) | 0 | 10 (content) | — |
 | **custom (this workspace)** | 1.0.0 | 1 (`agency-project-audit`) | 0 | 1 (agency) | `agency_audit.py` v1.0.0 |
 
 The Social pack's `common/` references were installed as `.claude/skills/social-common/` so they
@@ -35,7 +38,8 @@ the upstream `wordpress-agent-skills` pack is optional and not installed here. S
 
 ## Current inventory
 
-Full details also in `execution/06-SKILLS-INVENTORY.md`.
+Full details are also generated in the client workspace as `execution/06-SKILLS-INVENTORY.md`
+(`execution/` is a workspace artifact and is not part of this repository).
 
 ## SEO (21)
 
