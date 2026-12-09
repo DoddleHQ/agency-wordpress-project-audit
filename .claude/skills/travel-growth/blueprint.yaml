@@ -24,6 +24,6 @@ nodes:
   - {id: gbp_check, type: call, ref: doddle.local.gbp, needs: [inputs], produces: [profile_data], inputs: {business_name: $business_name, location: $location}}
   - {id: rep_check, type: call, ref: doddle.local.reviews, needs: [gbp_check], produces: [review_engine], inputs: {business_name: $business_name, location: $location}}
   - {id: dest_pull, type: call, ref: doddle.travel.itinerary, needs: [inputs], produces: [itinerary_data], inputs: {destination_dates: $destination_dates}}
-  - {id: rank_pages, type: call, ref: doddle.marketing.programmatic-seo, needs: [dest_pull], produces: [destination_pack], inputs: {topic_or_url: $seed_topic}}
+  - {id: rank_pages, type: call, ref: doddle.seo.seo-programmatic, needs: [dest_pull], produces: [destination_pack], inputs: {url: $seed_topic, page_class: destination}}
   - {id: synthesize, type: agent, ref: planner, needs: [gbp_check, rep_check, rank_pages], produces: [growth_audit]}
 on_fail: {retry: 1, fallback: manual_review}

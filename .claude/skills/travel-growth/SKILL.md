@@ -58,7 +58,8 @@ Call `doddle.local.gbp` + `doddle.local.reviews` for profile completeness + rati
 Call `doddle.travel.itinerary` for a real sellable itinerary (no invented prices).
 
 ### Step 3: Scale
-Call `doddle.marketing.programmatic-seo` to turn itinerary stops into page patterns.
+Call `doddle.seo.seo-programmatic` to turn itinerary stops into page patterns (guarded template,
+indexation plan and shipping gate).
 
 ---
 

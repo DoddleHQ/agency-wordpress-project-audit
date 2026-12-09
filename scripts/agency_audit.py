@@ -31,7 +31,7 @@ CONTENT_FILES = [
     "content/04-SOCIAL-MEDIA-PLAN.md", "content/05-SOCIAL-CALENDAR.csv",
     "content/GBP-OPTIMISATION-PLAN.md", "content/06-GBP-POST-PLAN.md",
 ]
-GSC_PAT = re.compile(r"(search console|gsc|sas_2026)", re.I)
+GSC_PAT = re.compile(r"(search console|gsc|sas_2026|performance-on-search)", re.I)
 GBP_PAT = re.compile(r"(gmb|gbp|google business)", re.I)
 
 
@@ -76,7 +76,12 @@ def _gsc(path: Path) -> dict:
 
 def check(workspace: Path) -> dict:
     files = [p for p in workspace.rglob("*") if p.is_file() and ".git" not in p.parts]
-    gsc = [_gsc(p) for p in files if p.suffix.lower() == ".csv" and GSC_PAT.search(p.name)]
+    gsc = [
+        _gsc(p)
+        for p in files
+        if p.suffix.lower() == ".csv"
+        and (GSC_PAT.search(p.name) or GSC_PAT.search(p.parent.name))
+    ]
     gbp = [str(p) for p in files if GBP_PAT.search(p.name) and p.suffix.lower() in {".csv", ".xlsx", ".json"}]
     present = []
     for rel in EXEC_FILES + CONTENT_FILES + ["AGENTS.md"]:

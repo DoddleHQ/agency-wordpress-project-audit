@@ -18,13 +18,14 @@ outputs:
 tools:
   - {id: doddle.tool.cli.dseo, required: false, fallback: manual_review}
   - {id: doddle.tool.cli.dsocial, required: false, fallback: manual_review}
-  - {id: agency.tool.cli.audit_check, required: true, fallback: manual_review}
+  - {id: doddle.tool.cli.agency-audit, required: true, fallback: manual_review}
   - {id: doddle.tool.v1.gsc.getSearchAnalytics, required: false, fallback: user_export}
   - {id: doddle.tool.v1.ga4.getReport, required: false, fallback: not_available}
 nodes:
-  - {id: frame, type: agent, ref: agency-project-audit, needs: [inputs], produces: [scope]}
-  - {id: intake, type: tool, ref: agency.tool.cli.audit_check, needs: [scope], produces: [verification]}
-  - {id: measure, type: skill, ref: layer-skills, needs: [intake], produces: [findings]}
-  - {id: report, type: agent, ref: agency-project-audit, needs: [findings], produces: [evidence_record]}
-  - {id: handoff, type: skill, ref: agency-project-audit, needs: [evidence_record], produces: [work_pack, content_workstream]}
+  - {id: frame, type: agent, ref: researcher, needs: [inputs], produces: [scope]}
+  - {id: intake, type: tool, ref: doddle.tool.cli.agency-audit, needs: [scope], produces: [verification]}
+  - {id: measure, type: agent, ref: seo-strategist, needs: [intake], produces: [findings]}
+  - {id: report, type: agent, ref: seo-strategist, needs: [findings], produces: [evidence_record]}
+  - {id: approve_handoff, type: gate, needs: [evidence_record], produces: [approval], approvers: [owner], timeout_s: 86400, on_approve: proceed, on_reject: revise}
+  - {id: handoff, type: agent, ref: planner, needs: [approval], produces: [work_pack, content_workstream]}
 on_fail: {retry: 1, fallback: manual_review}
