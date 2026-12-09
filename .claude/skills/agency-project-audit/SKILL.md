@@ -160,6 +160,15 @@ States: `BACKLOG → READY → IN PROGRESS → VERIFY → DONE`, plus `BLOCKED (
 Agents may move to `VERIFY`; **only QA moves to DONE**, with a changelog row.
 
 ### Phase 5 — Build the content/social workstream
+
+**Coverage before prioritisation.** Build `content/00-COVERAGE-LEDGER.csv` from the full
+offering inventory (every product/service, from the catalog, sitemap, export or the client's
+list): one row per item with `name,status,target,reason,priority`, where status is `dedicated` or
+`merged` (a `merged` item needs a target page). There is no "excluded": if it is still sold, it
+maps to a page. Verify with `python3 scripts/dseo coverage <inventory> content/00-COVERAGE-LEDGER.csv`
+and do not write the editorial calendar until it passes. Priority orders the calendar; it never
+removes a row.
+
 `content/00-README.md`, content strategy (pillars, funnel, distribution), website content plan,
 editorial calendar, blog refresh queue, social plan with platform limits from `dsocial specs`,
 `social-calendar.csv` from `dsocial calendar`, and a GBP **optimisation plan before** the GBP post
